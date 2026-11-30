@@ -3999,7 +3999,7 @@ namespace PersistentWindows.Common
                 }
                 else if (curDisplayMetrics.IsMinimized && prevDisplayMetrics.IsMinimized)
                 {
-                    if (!prevDisplayMetrics.IsFullScreen && prevDisplayMetrics.CaptureTime < lastDisplayChangeTime && prevDisplayKey.Length < curDisplayKey.Length)
+                    if (!prevDisplayMetrics.IsFullScreen && prevDisplayMetrics.CaptureTime < lastDisplayChangeTime && prevDisplayKey != null && prevDisplayKey.Length < curDisplayKey.Length)
                     {
                         //monitor # increased, force restore taskbar icon position for minimized window
                         curDisplayMetrics.NeedUpdateWindowPlacement = true;
