@@ -4010,7 +4010,7 @@ namespace PersistentWindows.Common
                 {
                     int prevMonitorCount = GetDisplayMonitorCount(prevDisplayKey);
                     int curMonitorCount = GetDisplayMonitorCount(curDisplayKey);
-                    if (prevMonitorCount < curMonitorCount && !prevDisplayMetrics.IsFullScreen &&
+                    if (prevMonitorCount > 0 && prevMonitorCount < curMonitorCount && !prevDisplayMetrics.IsFullScreen &&
                         prevDisplayMetrics.CaptureTime < lastDisplayChangeTime &&
                         (restoringFromMem || restoringFromDB || restoringSnapshot))
                     {
