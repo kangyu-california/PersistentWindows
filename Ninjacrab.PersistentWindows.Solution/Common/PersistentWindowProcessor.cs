@@ -3759,6 +3759,15 @@ namespace PersistentWindows.Common
             return false;
 
         }
+        //count monitors encoded in a display key (per-monitor segments joined by "__" in DesktopDisplayMetrics.BuildKey)
+        private static int GetDisplayMonitorCount(string displayKey)
+        {
+            if (string.IsNullOrEmpty(displayKey))
+                return 0;
+
+            return displayKey.Split(new[] { "__" }, StringSplitOptions.None).Length;
+        }
+
         private bool IsWindowMoved(string displayKey, IntPtr hwnd, User32Events eventType, DateTime time,
             out ApplicationDisplayMetrics curDisplayMetrics, out ApplicationDisplayMetrics prevDisplayMetrics)
         {
@@ -3999,9 +4008,15 @@ namespace PersistentWindows.Common
                 }
                 else if (curDisplayMetrics.IsMinimized && prevDisplayMetrics.IsMinimized)
                 {
-                    if (!prevDisplayMetrics.IsFullScreen && prevDisplayMetrics.CaptureTime < lastDisplayChangeTime && prevDisplayKey != null && prevDisplayKey.Length < curDisplayKey.Length)
+                    int prevMonitorCount = GetDisplayMonitorCount(prevDisplayKey);
+                    int curMonitorCount = GetDisplayMonitorCount(curDisplayKey);
+                    if (prevMonitorCount < curMonitorCount && !prevDisplayMetrics.IsFullScreen &&
+                        prevDisplayMetrics.CaptureTime < lastDisplayChangeTime &&
+                        (restoringFromMem || restoringFromDB || restoringSnapshot))
                     {
                         //monitor # increased, force restore taskbar icon position for minimized window
+                        Log.Trace("force taskbar icon placement restore for minimized window {0}, monitor count {1} to {2}",
+                            GetWindowTitle(hwnd), prevMonitorCount, curMonitorCount);
                         curDisplayMetrics.NeedUpdateWindowPlacement = true;
                         return true;
                     }
