@@ -757,6 +757,7 @@ namespace PersistentWindows.Common
 
             ReadDataDumpSafe();
             curDisplayKey = GetDisplayKey();
+            prevDisplayKey = curDisplayKey;
             CaptureNewDisplayConfig(curDisplayKey);
 
 #if DEBUG
@@ -4008,17 +4009,19 @@ namespace PersistentWindows.Common
                 }
                 else if (curDisplayMetrics.IsMinimized && prevDisplayMetrics.IsMinimized)
                 {
-                    int prevMonitorCount = GetDisplayMonitorCount(prevDisplayKey);
-                    int curMonitorCount = GetDisplayMonitorCount(curDisplayKey);
-                    if (prevMonitorCount > 0 && prevMonitorCount < curMonitorCount && !prevDisplayMetrics.IsFullScreen &&
-                        prevDisplayMetrics.CaptureTime < lastDisplayChangeTime &&
-                        restoringFromMem && !restoringFromDB && !restoringSnapshot)
+                    if (restoringFromMem && !restoringFromDB && !restoringSnapshot)
                     {
-                        //monitor # increased, force restore taskbar icon position for minimized window
-                        Log.Trace("force taskbar icon placement restore for minimized window {0}, monitor count {1} to {2}",
-                            GetWindowTitle(hwnd), prevMonitorCount, curMonitorCount);
-                        curDisplayMetrics.NeedUpdateWindowPlacement = true;
-                        return true;
+                        int prevMonitorCount = GetDisplayMonitorCount(prevDisplayKey);
+                        int curMonitorCount = GetDisplayMonitorCount(curDisplayKey);
+                        if (prevMonitorCount > 0 && prevMonitorCount < curMonitorCount && !prevDisplayMetrics.IsFullScreen &&
+                            prevDisplayMetrics.CaptureTime < lastDisplayChangeTime)
+                        {
+                            //monitor # increased, force restore taskbar icon position for minimized window
+                            Log.Trace("force taskbar icon placement restore for minimized window {0}, monitor count {1} to {2}",
+                                GetWindowTitle(hwnd), prevMonitorCount, curMonitorCount);
+                            curDisplayMetrics.NeedUpdateWindowPlacement = true;
+                            return true;
+                        }
                     }
 
                     if (sessionActive)
