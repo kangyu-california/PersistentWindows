@@ -3723,7 +3723,7 @@ namespace PersistentWindows.Common
                 else
                     Log.Error($"{hwnd.ToString("X")} Inherit position data from existing window 0x{kid.ToString("X")} for {curDisplayMetrics.Title}");
 
-                if (initialized && autoRestoreNewWindowToLastCapture)
+                if (initialized && autoRestoreNewWindowToLastCapture && !pauseAutoRestore)
                 {
                     if (!restoringFromDB && prevDisplayMetrics != null)
                     {
