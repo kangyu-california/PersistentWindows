@@ -4012,7 +4012,7 @@ namespace PersistentWindows.Common
                     int curMonitorCount = GetDisplayMonitorCount(curDisplayKey);
                     if (prevMonitorCount > 0 && prevMonitorCount < curMonitorCount && !prevDisplayMetrics.IsFullScreen &&
                         prevDisplayMetrics.CaptureTime < lastDisplayChangeTime &&
-                        (restoringFromMem || restoringFromDB || restoringSnapshot))
+                        restoringFromMem && !restoringFromDB && !restoringSnapshot)
                     {
                         //monitor # increased, force restore taskbar icon position for minimized window
                         Log.Trace("force taskbar icon placement restore for minimized window {0}, monitor count {1} to {2}",
