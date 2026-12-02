@@ -756,6 +756,10 @@ namespace PersistentWindows.Common
             }
 
             ReadDataDumpSafe();
+            foreach (var key in deadApps.Keys)
+            {
+                normalSessions.Add(key);
+            }
             curDisplayKey = GetDisplayKey();
             prevDisplayKey = curDisplayKey;
             CaptureNewDisplayConfig(curDisplayKey);
