@@ -2,271 +2,331 @@
   "menu.captureDisk": {
     "en": "Capture windows to disk",
     "zh": "保存窗口布局(&C)",
-    "ko": "창 배치를 디스크에 저장(&C)"
+    "ko": "창 배치를 디스크에 저장(&C)",
+    "it": "Salva finestre su disco"
   },
   "menu.restoreDisk": {
     "en": "Restore windows from disk",
     "zh": "恢复窗口布局(&R)",
-    "ko": "디스크에서 창 배치 복원(&R)"
+    "ko": "디스크에서 창 배치 복원(&R)",
+    "it": "Ripristina finestre da disco"
   },
   "menu.restoreMinimized": {
     "en": "Restore all minimized windows",
     "zh": "展开所有最小化的窗口",
-    "ko": "최소화된 창 모두 펼치기"
+    "ko": "최소화된 창 모두 펼치기",
+    "it": "Ripristina tutte le finestre ridotte a icona"
   },
   "menu.captureSnapshot": {
     "en": "Capture snapshot",
     "zh": "捕捉布局快照(&S)",
-    "ko": "스냅샷 저장(&S)"
+    "ko": "스냅샷 저장(&S)",
+    "it": "Cattura istantanea"
   },
   "menu.restoreSnapshot": {
     "en": "Restore snapshot",
     "zh": "恢复布局快照(&N)",
-    "ko": "스냅샷 복원(&N)"
+    "ko": "스냅샷 복원(&N)",
+    "it": "Ripristina istantanea"
   },
   "menu.pauseAutoRestore": {
     "en": "Pause auto restore",
     "zh": "暂停自动恢复(&P)",
-    "ko": "자동 복원 일시중지(&P)"
+    "ko": "자동 복원 일시중지(&P)",
+    "it": "Sospendi ripristino automatico"
   },
   "menu.resumeAutoRestore": {
     "en": "Resume auto restore",
     "zh": "继续自动恢复",
-    "ko": "자동 복원 다시 시작(&P)"
+    "ko": "자동 복원 다시 시작(&P)",
+    "it": "Riprendi ripristino automatico"
   },
   "menu.pausedByProcess": {
     "en": "Paused while {0} is running",
     "zh": "{0} 运行中，已暂停",
-    "ko": "{0} 실행 중 - 일시중지됨"
+    "ko": "{0} 실행 중 - 일시중지됨",
+    "it": "In pausa mentre {0} è in esecuzione"
   },
   "menu.rules": {
     "en": "Pause / exclusion lists...",
     "zh": "暂停 / 排除列表...",
-    "ko": "일시중지 / 제외 목록(&L)..."
+    "ko": "일시중지 / 제외 목록(&L)...",
+    "it": "Elenchi di pausa / esclusione..."
   },
   "menu.tryCustomIcon": {
     "en": "Try customized icon",
     "zh": "尝试自定义图标",
-    "ko": "사용자 지정 아이콘 사용"
+    "ko": "사용자 지정 아이콘 사용",
+    "it": "Prova icona personalizzata"
   },
   "menu.disableCustomIcon": {
     "en": "Disable customized icon",
     "zh": "停用自定义图标",
-    "ko": "사용자 지정 아이콘 해제"
+    "ko": "사용자 지정 아이콘 해제",
+    "it": "Disattiva icona personalizzata"
   },
   "menu.enableWebCommander": {
     "en": "Enable webpage commander",
     "zh": "启用网页控制窗口",
-    "ko": "웹페이지 커맨더 켜기"
+    "ko": "웹페이지 커맨더 켜기",
+    "it": "Abilita controllo pagina web"
   },
   "menu.disableWebCommander": {
     "en": "Disable webpage commander",
     "zh": "停用网页控制窗口",
-    "ko": "웹페이지 커맨더 끄기"
+    "ko": "웹페이지 커맨더 끄기",
+    "it": "Disattiva controllo pagina web"
   },
   "menu.enableUpgradeNotice": {
     "en": "Enable upgrade notice",
     "zh": "启用升级提醒",
-    "ko": "업그레이드 알림 켜기"
+    "ko": "업그레이드 알림 켜기",
+    "it": "Abilita avviso di aggiornamento"
   },
   "menu.disableUpgradeNotice": {
     "en": "Disable upgrade notice",
     "zh": "关闭升级提醒",
-    "ko": "업그레이드 알림 끄기"
+    "ko": "업그레이드 알림 끄기",
+    "it": "Disattiva avviso di aggiornamento"
   },
   "menu.upgradeTo": {
     "en": "Upgrade to {0}",
     "zh": "升级到 {0}",
-    "ko": "{0} 버전으로 업그레이드"
+    "ko": "{0} 버전으로 업그레이드",
+    "it": "Aggiorna a {0}"
   },
   "menu.language": {
     "en": "Language",
     "zh": "语言 / Language",
-    "ko": "언어 / Language"
+    "ko": "언어 / Language",
+    "it": "Lingua / Language"
   },
   "lang.name.en": {
     "en": "English",
-    "zh": "English",
-    "ko": "English"
+    "zh": "英语",
+    "ko": "영어",
+    "it": "Inglese"
   },
   "lang.name.zh": {
     "en": "Chinese (Simplified)",
-    "zh": "简体中文",
-    "ko": "简体中文"
+    "zh": "中文（简体）",
+    "ko": "중국어(간체)",
+    "it": "Cinese (semplificato)"
   },
   "lang.name.ko": {
     "en": "Korean",
-    "zh": "한국어",
-    "ko": "한국어"
+    "zh": "韩国人",
+    "ko": "한국인",
+    "it": "Coreano"
+  },
+  "lang.name.it": {
+    "en": "Italian",
+    "zh": "意大利语",
+    "ko": "이탈리아 사람",
+    "it": "Italiano"
   },
   "menu.help": {
     "en": "&Help",
     "zh": "帮助(&H)",
-    "ko": "도움말(&H)"
+    "ko": "도움말(&H)",
+    "it": "&Aiuto"
   },
   "menu.exit": {
     "en": "&Exit",
     "zh": "退出(&X)",
-    "ko": "종료(&X)"
+    "ko": "종료(&X)",
+    "it": "&Esci"
   },
   "balloon.restoring": {
     "en": "Please wait while restoring windows",
     "zh": "正在恢复窗口布局，请稍候",
-    "ko": "창 배치를 복원하는 중입니다. 잠시 기다려 주세요"
+    "ko": "창 배치를 복원하는 중입니다. 잠시 기다려 주세요",
+    "it": "Attendere il ripristino delle finestre"
   },
   "balloon.languageSwitched": {
     "en": "Language switched",
     "zh": "语言已切换",
-    "ko": "언어가 변경되었습니다"
+    "ko": "언어가 변경되었습니다",
+    "it": "Lingua cambiata"
   },
   "balloon.languageApplied": {
     "en": "The interface language has been applied.",
     "zh": "界面语言已即时生效。",
-    "ko": "인터페이스 언어가 바로 적용되었습니다."
+    "ko": "인터페이스 언어가 바로 적용되었습니다.",
+    "it": "La lingua dell'interfaccia è stata applicata."
   },
   "balloon.upgradeAvailable": {
     "en": "{0} {1} upgrade is available",
     "zh": "{0} {1} 有新版本可用",
-    "ko": "{0} {1} 업그레이드를 사용할 수 있습니다"
+    "ko": "{0} {1} 업그레이드를 사용할 수 있습니다",
+    "it": "È disponibile l'aggiornamento {0} {1}"
   },
   "balloon.upgradeNoticeHint": {
     "en": "The upgrade notice can be disabled in menu",
     "zh": "可在菜单中关闭升级提醒",
-    "ko": "업그레이드 알림은 메뉴에서 끌 수 있습니다"
+    "ko": "업그레이드 알림은 메뉴에서 끌 수 있습니다",
+    "it": "L'avviso di aggiornamento può essere disattivato dal menu"
   },
   "balloon.snapshotCaptured": {
     "en": "snapshot '{0}' is captured",
     "zh": "快照 '{0}' 已保存",
-    "ko": "스냅샷 '{0}'을(를) 저장했습니다"
+    "ko": "스냅샷 '{0}'을(를) 저장했습니다",
+    "it": "istantanea '{0}' catturata"
   },
   "balloon.snapshotRestoreHint": {
     "en": "click icon then immediately press key '{0}' to restore the snapshot",
     "zh": "点击图标后立即按数字键 '{0}' 即可恢复该快照",
-    "ko": "아이콘을 클릭한 뒤 바로 '{0}' 키를 누르면 이 스냅샷이 복원됩니다"
+    "ko": "아이콘을 클릭한 뒤 바로 '{0}' 키를 누르면 이 스냅샷이 복원됩니다",
+    "it": "fai clic sull'icona e premi subito il tasto '{0}' per ripristinare l'istantanea"
   },
   "balloon.webCommanderInvoked": {
     "en": "webpage commander is invoked via hotkey",
     "zh": "已通过热键呼出网页控制窗口",
-    "ko": "단축키로 웹페이지 커맨더를 불러왔습니다"
+    "ko": "단축키로 웹페이지 커맨더를 불러왔습니다",
+    "it": "controllo pagina web richiamato tramite scorciatoia"
   },
   "balloon.webCommanderRevoke": {
     "en": "Press the hotkey (Alt + W) again to revoke",
     "zh": "再按一次热键 (Alt + W) 即可收回",
-    "ko": "단축키(Alt + W)를 다시 누르면 닫힙니다"
+    "ko": "단축키(Alt + W)를 다시 누르면 닫힙니다",
+    "it": "Premi di nuovo la scorciatoia (Alt + W) per chiudere"
   },
   "msg.alreadyRunning": {
     "en": "Another instance is already running.",
     "zh": "程序已经在运行中。",
-    "ko": "프로그램이 이미 실행 중입니다."
+    "ko": "프로그램이 이미 실행 중입니다.",
+    "it": "Un'altra istanza è già in esecuzione."
   },
   "msg.proceedRestore": {
     "en": "Proceed to restore windows",
     "zh": "即将恢复窗口布局",
-    "ko": "창 배치 복원을 진행합니다"
+    "ko": "창 배치 복원을 진행합니다",
+    "it": "Procedi al ripristino delle finestre"
   },
   "msg.switchVirtualDesktop": {
     "en": "Switch to another virtual desktop to restore windows",
     "zh": "请切换到其他虚拟桌面后再恢复窗口",
-    "ko": "다른 가상 데스크톱으로 전환한 뒤 창을 복원하세요"
+    "ko": "다른 가상 데스크톱으로 전환한 뒤 창을 복원하세요",
+    "it": "Passa a un altro desktop virtuale per ripristinare le finestre"
   },
   "splash.infoLabel": {
     "en": "info",
     "zh": "关于",
-    "ko": "정보"
+    "ko": "정보",
+    "it": "info"
   },
   "splash.info": {
-    "en": "\n    Persistent Windows\n    Version {0}\n                \n    Author:        Min Yong Kim\n    Contributors:  Kang Yu, Sean Aitken\n    ",
-    "zh": "\n    Persistent Windows\n    版本 {0}\n                \n    作者:        Min Yong Kim\n    贡献者:  Kang Yu, Sean Aitken\n    ",
-    "ko": "\n    Persistent Windows\n    버전 {0}\n                \n    제작자:    Min Yong Kim\n    기여자:    Kang Yu, Sean Aitken\n    "
+    "en": "\n    Persistent Windows\n    Version {0}\n                \n    Author:        Min Yong Kim\n    Contributors:  Kang Yu, Sean Aitken, KymyA\n    ",
+    "zh": "\n    Persistent Windows\n    版本 {0}\n                \n    作者:        Min Yong Kim\n    贡献者:  Kang Yu, Sean Aitken, KymyA\n    ",
+    "ko": "\n    Persistent Windows\n    버전 {0}\n                \n    제작자:    Min Yong Kim\n    기여자:    Kang Yu, Sean Aitken, KymyA\n    ",
+    "it": "\n    Persistent Windows\n    Versione {0}\n                \n    Autore:        Min Yong Kim\n    Collaboratori: Kang Yu, Sean Aitken, KymyA\n    "
   },
   "splash.contributors": {
     "en": "Recognize All Contributors",
     "zh": "致谢所有贡献者",
-    "ko": "모든 기여자 보기"
+    "ko": "모든 기여자 보기",
+    "it": "Riconosci tutti i collaboratori"
   },
   "dlg.ok": {
     "en": "OK",
     "zh": "确定",
-    "ko": "확인"
+    "ko": "확인",
+    "it": "OK"
   },
   "dlg.cancel": {
     "en": "Cancel",
     "zh": "取消",
-    "ko": "취소"
+    "ko": "취소",
+    "it": "Annulla"
   },
   "dlg.selectLayout": {
     "en": "Select a desktop layout to restore",
     "zh": "请选择要恢复的桌面布局",
-    "ko": "복원할 데스크톱 배치를 선택하세요"
+    "ko": "복원할 데스크톱 배치를 선택하세요",
+    "it": "Seleziona un layout del desktop da ripristinare"
   },
   "dlg.snapshotDigitName": {
     "en": "Enter one digit or a letter to name the snapshot",
     "zh": "输入一个数字或字母作为快照名称",
-    "ko": "스냅샷 이름으로 쓸 숫자나 영문자 한 글자를 입력하세요"
+    "ko": "스냅샷 이름으로 쓸 숫자나 영문자 한 글자를 입력하세요",
+    "it": "Inserisci una cifra o una lettera per nominare l'istantanea"
   },
   "dlg.snapshotName": {
     "en": "Enter the name of snapshot",
     "zh": "请输入快照名称",
-    "ko": "스냅샷 이름 입력"
+    "ko": "스냅샷 이름 입력",
+    "it": "Inserisci il nome dell'istantanea"
   },
   "dlg.captureDiskName": {
     "en": "Enter the name of capture on disk",
     "zh": "请输入磁盘布局存档名称",
-    "ko": "디스크에 저장할 배치 이름 입력"
+    "ko": "디스크에 저장할 배치 이름 입력",
+    "it": "Inserisci il nome dell'acquisizione su disco"
   },
   "dlg.captureName": {
     "en": "Enter the name of capture",
     "zh": "请输入布局存档名称",
-    "ko": "저장할 배치 이름을 입력하세요"
+    "ko": "저장할 배치 이름을 입력하세요",
+    "it": "Inserisci il nome dell'acquisizione"
   },
   "rules.title": {
     "en": "Pause / exclusion lists",
     "zh": "暂停 / 排除列表",
-    "ko": "일시중지 / 제외 목록"
+    "ko": "일시중지 / 제외 목록",
+    "it": "Elenchi di pausa / esclusione"
   },
   "rules.pauseProcess": {
     "en": "Pause while any of these processes is running",
     "zh": "以下任一进程运行时暂停",
-    "ko": "이 프로세스가 실행 중이면 일시중지"
+    "ko": "이 프로세스가 실행 중이면 일시중지",
+    "it": "Sospendi mentre uno di questi processi è in esecuzione"
   },
   "rules.pauseProcessHint": {
     "en": "Capture and auto restore stop while one is running, and the previous layout is restored when all of them have exited.",
     "zh": "其中任一进程运行期间停止捕捉和自动恢复，全部退出后恢复之前的布局。",
-    "ko": "하나라도 실행 중인 동안 캡처와 자동 복원을 멈추고, 모두 종료되면 이전 배치로 복원합니다."
+    "ko": "하나라도 실행 중인 동안 캡처와 자동 복원을 멈추고, 모두 종료되면 이전 배치로 복원합니다.",
+    "it": "L'acquisizione e il ripristino automatico si interrompono mentre uno è in esecuzione e il layout precedente viene ripristinato al termine di tutti."
   },
   "rules.excludeProcess": {
     "en": "Processes excluded from capture and control",
     "zh": "不捕捉、不操作的进程",
-    "ko": "캡처·조작에서 제외할 프로세스"
+    "ko": "캡처·조작에서 제외할 프로세스",
+    "it": "Processi esclusi dall'acquisizione e dal controllo"
   },
   "rules.excludeProcessHint": {
     "en": "Windows of these processes are never captured, moved or restored.",
     "zh": "这些进程的窗口不会被捕捉、移动或恢复。",
-    "ko": "이 프로세스의 창은 캡처하지 않고, 옮기거나 복원하지도 않습니다."
+    "ko": "이 프로세스의 창은 캡처하지 않고, 옮기거나 복원하지도 않습니다.",
+    "it": "Le finestre di questi processi non vengono mai acquisite, spostate o ripristinate."
   },
   "rules.excludeTitle": {
     "en": "Window titles excluded from capture and control",
     "zh": "不捕捉、不操作的窗口标题",
-    "ko": "캡처·조작에서 제외할 창 제목"
+    "ko": "캡처·조작에서 제외할 창 제목",
+    "it": "Titoli delle finestre esclusi dall'acquisizione e dal controllo"
   },
   "rules.excludeTitleHint": {
     "en": "A window is excluded while its title contains one of these texts (case-insensitive).",
     "zh": "窗口标题包含其中任一文字时即被排除（不区分大小写）。",
-    "ko": "창 제목에 이 문자열이 들어 있는 동안 제외됩니다 (대소문자 구분 없음)."
+    "ko": "창 제목에 이 문자열이 들어 있는 동안 제외됩니다 (대소문자 구분 없음).",
+    "it": "Una finestra viene esclusa finché il suo titolo contiene uno di questi testi (senza distinzione tra maiuscole e minuscole)."
   },
   "rules.onePerLine": {
     "en": "One entry per line. Process names work with or without .exe (e.g. notepad).",
     "zh": "每行一项。进程名可带或不带 .exe（例如 notepad）。",
-    "ko": "한 줄에 하나씩 입력하세요. 프로세스 이름은 .exe를 붙여도 되고 빼도 됩니다 (예: notepad)."
+    "ko": "한 줄에 하나씩 입력하세요. 프로세스 이름은 .exe를 붙여도 되고 빼도 됩니다 (예: notepad).",
+    "it": "Una voce per riga. I nomi dei processi funzionano con o senza .exe (es. notepad)."
   },
   "rules.addRunning": {
     "en": "Add from running windows",
     "zh": "从正在运行的窗口添加",
-    "ko": "실행 중인 창에서 추가"
+    "ko": "실행 중인 창에서 추가",
+    "it": "Aggiungi dalle finestre in esecuzione"
   },
   "rules.saveFailed": {
     "en": "Failed to save the lists: {0}",
     "zh": "保存列表失败：{0}",
-    "ko": "목록을 저장하지 못했습니다: {0}"
+    "ko": "목록을 저장하지 못했습니다: {0}",
+    "it": "Impossibile salvare gli elenchi: {0}"
   }
 }
