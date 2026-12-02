@@ -2,6 +2,7 @@
 $arguments = "-splash=0"
 
 $executablePath = $PSScriptRoot + "\PersistentWindows.exe"
+$user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 
 ## create registry to run PersistentWindows.exe in high dpi aware mode
 $regPath = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"
@@ -22,7 +23,7 @@ if ($existingTask -ne $null) {
 }
 
 $action = New-ScheduledTaskAction -Execute `"$executablePath`"
-$trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:username
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
 
 ## set PW process priority to below normal
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -Priority 8
@@ -40,9 +41,9 @@ Set-ScheduledTask -TaskName $taskName -TaskPath $task.TaskPath -Action $task.Act
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if ($isAdmin) {
-    $principal = New-ScheduledTaskPrincipal -UserId $env:username -RunLevel Highest
+    $principal = New-ScheduledTaskPrincipal -UserId $user -RunLevel Highest
 } else {
-    $principal = New-ScheduledTaskPrincipal -UserId $env:username
+    $principal = New-ScheduledTaskPrincipal -UserId $user
     Write-Warning "❌ It is recommended to run as Administrator to avoid Access-Is-Denied failure."
 }
 
