@@ -2024,7 +2024,7 @@ namespace PersistentWindows.Common
                         HotKeyWindow.BrowserActivate(topHwnd);
                 }
                 else
-                    HotKeyWindow.BrowserActivate(hwnd);
+                    HotKeyWindow.BrowserActivate(hwnd, false);
             }
 
             try
