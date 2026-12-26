@@ -29,6 +29,8 @@ namespace PersistentWindows.Common
         private const int MaxRestoreLatency = 2000; // max delay in milliseconds from final restore pass to restore finish
         private const int MinRestoreTimes = 2; // minimum restore passes
         private const int MaxRestoreTimes = 5; // maximum restore passes
+        private const int FullScreenRestorePollMs = 100; // poll interval for detecting full screen mode recovery
+        private const int FullScreenRestoreTimeoutMs = 1500; // max wait for a slow app to enter full screen after caption double-click
 
         public int UserForcedCaptureLatency = 0;
         public int UserForcedRestoreLatency = 0;
@@ -4288,47 +4290,94 @@ namespace PersistentWindows.Common
                 }
             }
 
-            RECT screenPosition = new RECT();
-            User32.GetWindowRect(hwnd, ref screenPosition);
-
-            // window caption center might be occupied by other controls 
-            int centerx = screenPosition.Left + screenPosition.Width / 8;
-
-            int centery = screenPosition.Top + 15;
-            User32.SetCursorPos(centerx, centery);
-            User32.mouse_event(MouseAction.MOUSEEVENTF_LEFTDOWN | MouseAction.MOUSEEVENTF_LEFTUP,
-                0, 0, 0, UIntPtr.Zero);
-            Thread.Sleep(double_clck_interval);
-            User32.mouse_event(MouseAction.MOUSEEVENTF_LEFTDOWN | MouseAction.MOUSEEVENTF_LEFTUP,
-                0, 0, 0, UIntPtr.Zero);
-            Log.Error("restore full screen window {0}", GetWindowTitle(hwnd));
-
-            Thread.Sleep(3 * double_clck_interval);
-
-            style = User32.GetWindowLong(hwnd, User32.GWL_STYLE);
-            if ((style & (long)WindowStyleFlags.CAPTION) == 0L)
-            {
+            if (TryRestoreFullScreenByCaptionClick(hwnd, double_clck_interval, is_retry: false))
                 return;
-            }
 
             Log.Error("fail to restore full screen window {0}", GetWindowTitle(hwnd));
 
-            User32.mouse_event(MouseAction.MOUSEEVENTF_LEFTDOWN | MouseAction.MOUSEEVENTF_LEFTUP,
-                0, 0, 0, UIntPtr.Zero);
-            Thread.Sleep(double_clck_interval);
-            User32.mouse_event(MouseAction.MOUSEEVENTF_LEFTDOWN | MouseAction.MOUSEEVENTF_LEFTUP,
-                0, 0, 0, UIntPtr.Zero);
-
-            Log.Error("double restore full screen window {0}", GetWindowTitle(hwnd));
-
-            Thread.Sleep(3 * double_clck_interval);
-            style = User32.GetWindowLong(hwnd, User32.GWL_STYLE);
-            if ((style & (long)WindowStyleFlags.CAPTION) == 0L)
-            {
+            if (TryRestoreFullScreenByCaptionClick(hwnd, double_clck_interval, is_retry: true))
                 return;
-            }
 
             Log.Error("fail to restore full screen window {0}", GetWindowTitle(hwnd));
+        }
+
+        // simulate double-click on the window caption to let the app re-enter full screen mode,
+        // as most full screen capable apps (e.g. mstsc) toggle full screen on caption double-click.
+        // return true when the caption is gone, i.e. full screen mode is restored
+        private bool TryRestoreFullScreenByCaptionClick(IntPtr hwnd, int double_clck_interval, bool is_retry)
+        {
+            if (!User32.IsWindow(hwnd))
+                return false;
+
+            // a hung window does not consume the simulated clicks and might deliver them
+            // to an unintended context once revived; let a later restore pass retry instead
+            if (User32.IsHungAppWindow(hwnd))
+            {
+                Log.Error("skip full screen restore of unresponsive window {0}", GetWindowTitle(hwnd));
+                return false;
+            }
+
+            long style = User32.GetWindowLong(hwnd, User32.GWL_STYLE);
+            if ((style & (long)WindowStyleFlags.CAPTION) == 0L)
+                return true; // full screen already restored, e.g. a slow transition completed after the previous attempt
+
+            POINT savedCursorPos;
+            User32.GetCursorPos(out savedCursorPos);
+            try
+            {
+                // re-read the window rect, as it might have moved since the previous attempt
+                RECT screenPosition = new RECT();
+                if (!User32.GetWindowRect(hwnd, ref screenPosition))
+                    return false;
+
+                // window caption center might be occupied by other controls
+                POINT clickPos = new POINT(screenPosition.Left + screenPosition.Width / 8, screenPosition.Top + 15);
+
+                User32.SetCursorPos(clickPos.X, clickPos.Y);
+
+                // the injected click lands on whatever window covers the caption point;
+                // clicking a covering window would toggle that window instead of restoring this one
+                POINT cursorPos;
+                User32.GetCursorPos(out cursorPos);
+                IntPtr hitWnd = User32.WindowFromPoint(cursorPos);
+                if (hitWnd != hwnd && User32.GetAncestor(hitWnd, User32.GetAncestorRoot) != hwnd)
+                {
+                    Log.Error("skip full screen restore of {0}, caption point is covered by {1}",
+                        GetWindowTitle(hwnd), hitWnd == IntPtr.Zero ? "no window" : GetWindowTitle(hitWnd));
+                    return false;
+                }
+
+                User32.mouse_event(MouseAction.MOUSEEVENTF_LEFTDOWN | MouseAction.MOUSEEVENTF_LEFTUP,
+                    0, 0, 0, UIntPtr.Zero);
+                Thread.Sleep(double_clck_interval);
+
+                // re-place the cursor for the second click, as the user might have moved the mouse away
+                User32.SetCursorPos(clickPos.X, clickPos.Y);
+                User32.mouse_event(MouseAction.MOUSEEVENTF_LEFTDOWN | MouseAction.MOUSEEVENTF_LEFTUP,
+                    0, 0, 0, UIntPtr.Zero);
+
+                Log.Error(is_retry ? "double restore full screen window {0}" : "restore full screen window {0}",
+                    GetWindowTitle(hwnd));
+
+                // poll for the caption removal instead of a single fixed-delay check;
+                // a slow app (e.g. mstsc reconnecting) may take much longer to enter full screen
+                for (int waitedMs = 0; waitedMs < FullScreenRestoreTimeoutMs; waitedMs += FullScreenRestorePollMs)
+                {
+                    Thread.Sleep(FullScreenRestorePollMs);
+                    if (!User32.IsWindow(hwnd))
+                        return false;
+                    style = User32.GetWindowLong(hwnd, User32.GWL_STYLE);
+                    if ((style & (long)WindowStyleFlags.CAPTION) == 0L)
+                        return true;
+                }
+            }
+            finally
+            {
+                // leave the cursor where the user had it
+                User32.SetCursorPos(savedCursorPos.X, savedCursorPos.Y);
+            }
+
+            return false;
         }
 
         private void RestoreSnapWindow(IntPtr hwnd, RECT target_pos)
