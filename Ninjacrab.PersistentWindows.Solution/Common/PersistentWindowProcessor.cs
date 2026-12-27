@@ -78,6 +78,7 @@ namespace PersistentWindows.Common
         // realtime fixing window location
         private Timer foregroundTimer; // when user bring a window to foreground
         private DateTime lastDisplayChangeTime = DateTime.Now;
+        private bool displayChangeOccurred = false; // a display settings change event has been received at least once since startup
 
         // control shared by capture and restore
         private LiteDatabase singletonLock; //prevent second PW inst from running
@@ -987,6 +988,7 @@ namespace PersistentWindows.Common
                     if (!freezeCapture)
                     {
                         lastDisplayChangeTime = DateTime.Now;
+                        displayChangeOccurred = true;
                         EndDisplaySession();
                         freezeCapture = true;
 
@@ -1012,6 +1014,7 @@ namespace PersistentWindows.Common
                 (s, e) =>
                 {
                     lastDisplayChangeTime = DateTime.Now;
+                    displayChangeOccurred = true;
                     CancelRestoreTimer();
                     string display_key = GetDisplayKey();
                     Log.Event("Display setting changed {0}", display_key);
@@ -2104,8 +2107,11 @@ namespace PersistentWindows.Common
                         //the window was minimized from full screen status
                         //it is possible that minimize status have not been captured yet
 
-                        //restore fullscreen window only applies if screen resolution has changed since minimize/normalize
-                        if (prevDisplayMetrics.CaptureTime < lastDisplayChangeTime)
+                        //restore fullscreen window only applies if screen resolution has changed since minimize/normalize,
+                        //or if the full screen status was established after the last resolution change (e.g. auto-restored),
+                        //in which case activating the window from minimized state should return to full screen
+                        if (prevDisplayMetrics.CaptureTime < lastDisplayChangeTime
+                            || IsFullScreenCapturedAfterDisplayChange(hwnd))
                             lock(restoringFullScreenWindow)
                             RestoreFullScreenWindow(hwnd, target_rect);
                         return;
@@ -4246,6 +4252,33 @@ namespace PersistentWindows.Common
             middle.X = (cur_rect.Left + cur_rect.Right) / 2;
             middle.Y = (cur_rect.Top + cur_rect.Bottom) / 2;
             return !User32.PtInRect(ref target_rect, middle);
+        }
+
+        // the window's latest non-minimized capture is full screen and was taken after the most
+        // recent display settings change, i.e. the full screen status has been (re-)established
+        // after the change, e.g. by auto-restore, rather than being a stale record from before it.
+        // Full screen capable apps (e.g. mstsc) do not return to full screen on un-minimize, so
+        // the caption double click restore is still required in this case (#277 guard would skip it)
+        private bool IsFullScreenCapturedAfterDisplayChange(IntPtr hwnd)
+        {
+            if (!displayChangeOccurred)
+                return false;
+
+            if (!monitorApplications.ContainsKey(curDisplayKey)
+                || !monitorApplications[curDisplayKey].ContainsKey(hwnd))
+                return false;
+
+            List<ApplicationDisplayMetrics> captures = monitorApplications[curDisplayKey][hwnd];
+            for (int i = captures.Count - 1; i >= 0; i--)
+            {
+                ApplicationDisplayMetrics metrics = captures[i];
+                if (metrics.IsMinimized)
+                    continue; // minimized captures propagate the full screen flag from the last visible capture
+
+                return metrics.IsFullScreen && metrics.CaptureTime > lastDisplayChangeTime;
+            }
+
+            return false;
         }
 
         private void RestoreFullScreenWindow(IntPtr hwnd, RECT target_rect)
