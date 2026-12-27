@@ -93,7 +93,21 @@ namespace PersistentWindows.Common
                 // no saved choice yet: follow the Windows display language when it is translated
                 if (!languageChosen)
                 {
-                    string ui = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+                    var culture = System.Globalization.CultureInfo.CurrentUICulture;
+                    string ui = culture.TwoLetterISOLanguageName;
+                    if (ui == "zh")
+                    {
+                        // zh-Hans and zh-Hant share the two-letter name "zh"; use the
+                        // full culture name to pick the traditional table when available
+                        string name = culture.Name;
+                        bool traditional = name.StartsWith("zh-Hant", StringComparison.OrdinalIgnoreCase)
+                            || name.StartsWith("zh-CHT", StringComparison.OrdinalIgnoreCase)
+                            || name.Equals("zh-TW", StringComparison.OrdinalIgnoreCase)
+                            || name.Equals("zh-HK", StringComparison.OrdinalIgnoreCase)
+                            || name.Equals("zh-MO", StringComparison.OrdinalIgnoreCase);
+                        if (traditional && Languages.Contains("zh-TW"))
+                            ui = "zh-TW";
+                    }
                     if (Languages.Contains(ui))
                         CurrentLang = ui;
                 }
