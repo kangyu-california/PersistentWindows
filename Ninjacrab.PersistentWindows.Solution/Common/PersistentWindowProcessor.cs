@@ -2102,7 +2102,7 @@ namespace PersistentWindows.Common
                     if (prevDisplayMetrics.IsFullScreen)
                     {
                         //the window was minimized from full screen status
-                        //it is possible that minimize status have not been captured yet
+                        //it is possible that minimize status has not been captured yet
 
                         //restore fullscreen window only applies if screen resolution has changed since minimize/normalize
                         if (prevDisplayMetrics.CaptureTime < lastDisplayChangeTime || (!IsFullScreen(hwnd) && IsRdpWindow(hwnd)))
